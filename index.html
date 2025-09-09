@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Sports Appetite Podcast</title>
+  <meta name="description" content="Live scores, official FanDuel & DraftKings odds, and episodes from The Sports Appetite Podcast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg:#0b0f14; --card:#121821; --soft:#0e141c; --text:#e6f1f4; --muted:#93a3af; --accent:#18b273; --accent-2:#1ea1f2; --accent-3:#f3b33e; --shadow:0 8px 24px rgba(0,0,0,.35); --radius:18px; }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;scroll-behavior:smooth}
+    a{color:var(--accent)} img{max-width:100%;height:auto;display:block}
+    .container{width:min(1140px,92%);margin-inline:auto}
+    header{position:sticky;top:0;z-index:50;backdrop-filter: blur(8px);background:linear-gradient(180deg, rgba(11,15,20,.88), rgba(11,15,20,.55));border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+    .brand img{width:42px;height:42px;border-radius:10px}
+    .nav a{color:var(--text);text-decoration:none;font-weight:600;opacity:.9}
+    .nav a:hover{opacity:1;color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--accent),#0fd08e);color:#07120c;border:0;border-radius:999px;padding:10px 16px;font-weight:800;letter-spacing:.02em;box-shadow:var(--shadow);text-decoration:none}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.14)}
+    .hero{background: radial-gradient(1200px 600px at 10% -20%, rgba(30,161,242,.18), transparent 60%), radial-gradient(800px 420px at 90% 0%, rgba(24,178,115,.20), transparent 65%);padding:72px 0 40px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+    .title{font-family:Oswald,Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;font-size:clamp(36px,5vw,64px);line-height:1.05;margin:0 0 12px;text-transform:uppercase;letter-spacing:.02em}
+    .title .stroke{color:transparent;-webkit-text-stroke:1.5px var(--accent-3)}
+    .kicker{color:var(--muted);text-transform:uppercase;letter-spacing:.22em;font-weight:700}
+    .sub{color:#cfe6de;max-width:56ch;margin:10px 0 22px}
+    .card{background:linear-gradient(180deg,var(--card),var(--soft));border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .section{padding:60px 0}
+    .section h2{font-family:Oswald,Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;font-size:clamp(28px,3.5vw,40px);margin:0 0 8px;letter-spacing:.02em;text-transform:uppercase}
+    .section p.lead{color:#c4d1da;margin-top:0}
+    .grid{display:grid;gap:22px} .two{grid-template-columns:1fr 1fr}
+    .panel{padding:18px;border-radius:var(--radius)} .panel h3{margin:0 0 8px}
+    .badge{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:rgba(24,178,115,.16);color:#8ff3c3;border:1px solid rgba(24,178,115,.28);font-weight:700;font-size:.78rem;letter-spacing:.04em}
+    footer{border-top:1px solid rgba(255,255,255,.06);padding:30px 0;color:var(--muted);text-align:center}
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s ease} .reveal.visible{opacity:1;transform:none} .floating{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .embed{aspect-ratio:16/9;width:100%;border:0;border-radius:14px;overflow:hidden;background:#0a0f14}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:6px 0 14px}
+    .board{display:grid;gap:10px}
+    .row{display:grid;grid-template-columns:1fr auto 1fr auto;gap:8px;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:10px}
+    .team{display:flex;gap:8px;align-items:center} .team .name{font-weight:700}
+    .status{color:#a5b6c0;font-size:.85rem;text-align:center} .score{font-weight:800;font-size:1.1rem}
+    .odds{color:#c9d6de;font-size:.9rem} .empty{color:#93a3af;text-align:center;padding:16px 8px}
+    @media(max-width:920px){.hero-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.score,.status{justify-self:end}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="assets/logo.png" alt="The Sports Appetite logo" />
+        <span>The Sports Appetite</span>
+      </div>
+      <nav style="display:flex;gap:16px;align-items:center">
+        <a href="#scores">Live Scores</a>
+        <a href="#odds">Betting Odds</a>
+        <a href="#listen">Listen</a>
+        <a href="#feed">Live Feed</a>
+        <a class="btn" href="#listen" aria-label="Listen now">Listen Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="kicker reveal">Podcast • Bets • Banter</p>
+        <h1 class="title reveal" style="--d:0.1s">The <span class="stroke">Sports</span> Appetite</h1>
+        <p class="sub reveal" style="--d:.15s">Official FanDuel & DraftKings lines, live scores for NFL • NBA • WNBA • MLB, and on‑site listening.</p>
+        <div class="reveal" style="display:flex;gap:12px;--d:.2s">
+          <a class="btn" href="#listen">▶&nbsp; Play Latest</a>
+          <a class="btn secondary" href="#odds">View Odds</a>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.2s">
+        <div class="card panel floating">
+          <img src="assets/logo.png" alt="Sports Appetite Logo large" style="width:100%;border-radius:14px">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Scores -->
+  <section id="scores" class="section">
+    <div class="container">
+      <header style="display:flex;align-items:end;justify-content:space-between;margin-bottom:12px">
+        <div>
+          <h2 class="reveal">Live Scores</h2>
+          <p class="lead reveal">Proxied via Netlify Functions (fixes CORS). Select a league.</p>
+        </div>
+        <span class="badge reveal">Realtime</span>
+      </header>
+
+      <div class="card panel reveal">
+        <div class="toolbar">
+          <strong>League:</strong>
+          <select id="scoreLeague" class="btn secondary" style="border-radius:10px;padding:8px 12px">
+            <option value="nfl">NFL</option>
+            <option value="nba">NBA</option>
+            <option value="wnba">WNBA</option>
+            <option value="mlb">MLB</option>
+          </select>
+          <span id="scoreStatus" style="color:#9db0ba;font-size:.9rem"></span>
+        </div>
+        <div id="scoreBoard" class="board"></div>
+        <div id="scoreEmpty" class="empty" style="display:none">No games found.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Betting Odds -->
+  <section id="odds" class="section">
+    <div class="container">
+      <header style="display:flex;align-items:end;justify-content:space-between;margin-bottom:12px">
+        <div>
+          <h2 class="reveal">Official FanDuel & DraftKings Odds</h2>
+          <p class="lead reveal">Pulled from The Odds API in a Netlify Function (no client-side blocking).</p>
+        </div>
+        <span class="badge reveal">Shop the line</span>
+      </header>
+
+      <div class="card panel reveal">
+        <div class="toolbar">
+          <strong>League:</strong>
+          <select id="oddsLeague" class="btn secondary" style="border-radius:10px;padding:8px 12px">
+            <option value="nfl">NFL</option>
+            <option value="nba">NBA</option>
+            <option value="wnba">WNBA</option>
+            <option value="mlb">MLB</option>
+          </select>
+          <strong style="margin-left:10px">Market:</strong>
+          <select id="market" class="btn secondary" style="border-radius:10px;padding:8px 12px">
+            <option value="h2h">Moneyline</option>
+            <option value="spreads">Spread</option>
+            <option value="totals">Total (O/U)</option>
+          </select>
+          <span id="oddsStatus" style="color:#9db0ba;font-size:.9rem"></span>
+        </div>
+        <div id="oddsBoard" class="board"></div>
+        <div id="oddsEmpty" class="empty" style="display:none">No odds available.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Listen -->
+  <section id="listen" class="section">
+    <div class="container">
+      <h2 class="reveal">Listen on Spotify</h2>
+      <p class="lead reveal">Stream episodes directly from the site.</p>
+      <div class="card panel reveal">
+        <iframe class="embed" src="https://open.spotify.com/embed/show/2BJqyGGe2aJ8f6SwDjmGZF" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Twitter / X -->
+  <section id="feed" class="section">
+    <div class="container">
+      <h2 class="reveal">Live Twitter Feed</h2>
+      <p class="lead reveal">Stay plugged in. Live updates from the timeline.</p>
+      <div class="card panel reveal" style="overflow:hidden">
+        <a class="twitter-timeline" data-theme="dark" data-chrome="noheader nofooter noborders transparent" data-height="680" href="https://twitter.com/sportsappetite1">Tweets by sportsappetite1</a> 
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="y"></span> The Sports Appetite • All rights reserved.</div>
+  </footer>
+
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+  <script>
+    document.getElementById('y').textContent = new Date().toISOString().slice(0,4);
+
+    // Reveal animation
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => { const d = el.style.getPropertyValue('--d')||'0s'; el.style.transitionDelay = d; io.observe(el); });
+
+    // Helpers
+    const $ = sel => document.querySelector(sel);
+    const set = (el, html) => el.innerHTML = html;
+
+    // ESPN SCOREBOARD via Function
+    async function loadScores(league){
+      const statusEl = $("#scoreStatus");
+      try{
+        statusEl.textContent = "Loading…";
+        const res = await fetch(`/.netlify/functions/espn?league=${league}`);
+        const data = await res.json();
+        const events = data?.events || [];
+        const board = $("#scoreBoard"); board.innerHTML = "";
+        $("#scoreEmpty").style.display = events.length ? "none" : "block";
+        for(const ev of events){
+          const comp = ev.competitions?.[0] || {};
+          const away = comp.competitors?.find(c=>c.homeAway==="away") || {};
+          const home = comp.competitors?.find(c=>c.homeAway==="home") || {};
+          const aTeam = away.team?.shortDisplayName || away.team?.displayName || "Away";
+          const hTeam = home.team?.shortDisplayName || home.team?.displayName || "Home";
+          const aScore = away.score ?? "-"; const hScore = home.score ?? "-";
+          const st = ev.status?.type || {};
+          let status = st.shortDetail || st.detail || "TBD";
+          const row = document.createElement("div");
+          row.className = "row";
+          row.innerHTML = `<div class="team"><span class="name">${aTeam}</span></div>
+                           <div class="score">${aScore}</div>
+                           <div class="team" style="justify-self:end"><span class="name">${hTeam}</span></div>
+                           <div class="score">${hScore}</div>
+                           <div class="status" style="grid-column:1 / -1">${status}</div>`;
+          board.appendChild(row);
+        }
+        statusEl.textContent = "Updated " + new Date().toLocaleTimeString();
+      }catch(e){ statusEl.textContent = "Failed to load."; console.error(e); }
+    }
+
+    // ODDS via Function (The Odds API)
+    async function loadOdds(league){
+      const market = $("#market").value; // h2h, spreads, totals
+      const statusEl = $("#oddsStatus");
+      try{
+        statusEl.textContent = "Loading…";
+        const url = `/.netlify/functions/odds?league=${league}&markets=${market}&bookmakers=draftkings,fanduel&oddsFormat=american`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const events = Array.isArray(data) ? data : [];
+        const board = $("#oddsBoard"); board.innerHTML = "";
+        $("#oddsEmpty").style.display = events.length ? "none" : "block";
+
+        for(const ev of events){
+          const home = ev.home_team; const away = ev.away_team;
+          const fanduel = (ev.bookmakers||[]).find(b=>b.key==="fanduel");
+          const draftkings = (ev.bookmakers||[]).find(b=>b.key==="draftkings");
+
+          function renderMarket(bk){
+            if(!bk) return "—";
+            const m = (bk.markets||[]).find(m=>m.key===market) || (bk.markets||[])[0];
+            if(!m) return "—";
+            if(market==="h2h"){
+              const a = m.outcomes.find(o=>o.name===away);
+              const h = m.outcomes.find(o=>o.name===home);
+              return `${away} ${a?.price ?? '—'} • ${home} ${h?.price ?? '—'}`;
+            }
+            if(market==="spreads"){
+              const a = m.outcomes.find(o=>o.name===away);
+              const h = m.outcomes.find(o=>o.name===home);
+              return `${away} ${a?.point ?? ''} (${a?.price ?? '—'}) • ${home} ${h?.point ?? ''} (${h?.price ?? '—'})`;
+            }
+            if(market==="totals"){
+              const over = m.outcomes.find(o=>o.name?.toLowerCase().startsWith("over"));
+              const under = m.outcomes.find(o=>o.name?.toLowerCase().startsWith("under"));
+              const pt = over?.point ?? under?.point ?? "";
+              return `O ${pt} (${over?.price ?? '—'}) • U ${pt} (${under?.price ?? '—'})`;
+            }
+            return "—";
+          }
+
+          const row = document.createElement("div");
+          row.className = "row";
+          row.innerHTML = `
+            <div class="team"><span class="name">${away}</span></div>
+            <div class="odds"><strong>FD:</strong> ${renderMarket(fanduel)}</div>
+            <div class="team" style="justify-self:end"><span class="name">${home}</span></div>
+            <div class="odds" style="justify-self:end"><strong>DK:</strong> ${renderMarket(draftkings)}</div>`;
+          board.appendChild(row);
+        }
+
+        // Bonus: show quota remaining if headers were forwarded
+        const remaining = res.headers.get("x-requests-remaining");
+        if (remaining) statusEl.textContent = `Updated • API credits left: ${remaining}`;
+        else statusEl.textContent = "Updated";
+      }catch(e){
+        statusEl.textContent = "Failed to load (check ODDS_API_KEY).";
+        console.error(e);
+      }
+    }
+
+    // Sync selectors & refreshers
+    const scoreLeague = document.getElementById("scoreLeague");
+    const oddsLeague  = document.getElementById("oddsLeague");
+    function sync(val){ scoreLeague.value = val; oddsLeague.value = val; }
+    async function refreshAll(){ await loadScores(scoreLeague.value); await loadOdds(scoreLeague.value); }
+
+    scoreLeague.addEventListener("change", ()=>{ sync(scoreLeague.value); refreshAll(); });
+    oddsLeague.addEventListener("change",  ()=>{ sync(oddsLeague.value);  refreshAll(); });
+    document.getElementById("market").addEventListener("change", refreshAll);
+
+    // Initial load and auto-refresh
+    sync("nfl"); refreshAll(); setInterval(refreshAll, 60000);
+  </script>
+</body>
+</html>
